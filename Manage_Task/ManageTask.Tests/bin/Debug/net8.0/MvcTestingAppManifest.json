@@ -1,0 +1,6 @@
+{
+  "ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\huy\\Manage_Task\\Manage_Task",
+  "ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\huy\\Manage_Task\\ManageTask.Application",
+  "ManageTask.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\huy\\Manage_Task\\ManageTask.Domain",
+  "ManageTask.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure"
+}

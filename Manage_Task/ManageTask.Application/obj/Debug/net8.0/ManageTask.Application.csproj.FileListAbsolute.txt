@@ -1,0 +1,15 @@
+d:\huy\Manage_Task\ManageTask.Application\obj\Debug\net8.0\ManageTask.Application.csproj.AssemblyReference.cache
+d:\huy\Manage_Task\ManageTask.Application\obj\Debug\net8.0\ManageTask.Application.GeneratedMSBuildEditorConfig.editorconfig
+d:\huy\Manage_Task\ManageTask.Application\obj\Debug\net8.0\ManageTask.Application.AssemblyInfoInputs.cache
+d:\huy\Manage_Task\ManageTask.Application\obj\Debug\net8.0\ManageTask.Application.AssemblyInfo.cs
+d:\huy\Manage_Task\ManageTask.Application\obj\Debug\net8.0\ManageTask.Application.csproj.CoreCompileInputs.cache
+d:\huy\Manage_Task\ManageTask.Application\bin\Debug\net8.0\ManageTask.Application.deps.json
+d:\huy\Manage_Task\ManageTask.Application\bin\Debug\net8.0\ManageTask.Application.dll
+d:\huy\Manage_Task\ManageTask.Application\bin\Debug\net8.0\ManageTask.Application.pdb
+d:\huy\Manage_Task\ManageTask.Application\bin\Debug\net8.0\ManageTask.Domain.dll
+d:\huy\Manage_Task\ManageTask.Application\bin\Debug\net8.0\ManageTask.Domain.pdb
+d:\huy\Manage_Task\ManageTask.Application\obj\Debug\net8.0\ManageTa.62C17A38.Up2Date
+d:\huy\Manage_Task\ManageTask.Application\obj\Debug\net8.0\ManageTask.Application.dll
+d:\huy\Manage_Task\ManageTask.Application\obj\Debug\net8.0\refint\ManageTask.Application.dll
+d:\huy\Manage_Task\ManageTask.Application\obj\Debug\net8.0\ManageTask.Application.pdb
+d:\huy\Manage_Task\ManageTask.Application\obj\Debug\net8.0\ref\ManageTask.Application.dll

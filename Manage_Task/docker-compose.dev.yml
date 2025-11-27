@@ -1,0 +1,49 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: managetask-sqlserver-dev
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Dev@Password123
+      - MSSQL_PID=Express
+    ports:
+      - "1434:1433"
+    volumes:
+      - sqlserver_dev_data:/var/opt/mssql
+    networks:
+      - managetask-dev-network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build
+    container_name: managetask-api-dev
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=manage_task_dev;User Id=sa;Password=Dev@Password123;TrustServerCertificate=True;
+      - JwtSettings__SecretKey=DevSecretKeyForJWTTokenGenerationMinimum32Characters
+      - JwtSettings__Issuer=ManageTaskAPI
+      - JwtSettings__Audience=ManageTaskClient
+      - JwtSettings__ExpiryInMinutes=1440
+    ports:
+      - "5001:8080"
+    depends_on:
+      - sqlserver
+    networks:
+      - managetask-dev-network
+    volumes:
+      - .:/src
+      - /src/Manage_Task/bin
+      - /src/Manage_Task/obj
+      - ./logs:/app/logs
+    command: dotnet watch run --project /src/Manage_Task/ManageTask.API.csproj --no-restore
+
+volumes:
+  sqlserver_dev_data:
+    driver: local
+
+networks:
+  managetask-dev-network:
+    driver: bridge

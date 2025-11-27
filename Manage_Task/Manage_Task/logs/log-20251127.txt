@@ -1,0 +1,902 @@
+2025-11-27 02:36:17.099 +07:00 [INF] Starting ManageTask API...
+2025-11-27 02:36:19.279 +07:00 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-27 02:36:19.375 +07:00 [INF] Executed DbCommand (76ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2025-11-27 02:36:19.601 +07:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [task_management].[Users] AS [u]
+        WHERE [u].[Email] = N'admin@taskmanager.com') THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-11-27 02:36:19.811 +07:00 [INF] User profile is available. Using 'C:\Users\THEANH\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-27 02:36:20.101 +07:00 [INF] Now listening on: https://localhost:7249
+2025-11-27 02:36:20.103 +07:00 [INF] Now listening on: http://localhost:5285
+2025-11-27 02:36:20.157 +07:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-27 02:36:20.160 +07:00 [INF] Hosting environment: Development
+2025-11-27 02:36:20.162 +07:00 [INF] Content root path: D:\huy\Manage_Task\Manage_Task
+2025-11-27 02:36:28.878 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/index.html - null null
+2025-11-27 02:36:29.222 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/index.html - 200 null text/html;charset=utf-8 350.0932ms
+2025-11-27 02:36:29.251 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - null null
+2025-11-27 02:36:29.270 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 18.8606ms
+2025-11-27 02:36:29.346 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_vs/browserLink - null null
+2025-11-27 02:36:29.414 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_vs/browserLink - 200 null text/javascript; charset=UTF-8 68.7609ms
+2025-11-27 02:36:29.809 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - null null
+2025-11-27 02:36:29.851 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 42.241ms
+2025-11-27 02:36:52.919 +07:00 [INF] Request starting HTTP/2 POST https://localhost:7249/api/Auth/login - application/json 54
+2025-11-27 02:36:53.091 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 02:36:53.143 +07:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ManageTask.API.DTOs.LoginDto) on controller ManageTask.API.Controllers.AuthController (ManageTask.API).
+2025-11-27 02:36:53.362 +07:00 [INF] Executed DbCommand (38ms) [Parameters=[@__email_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[Role], [u].[UpdatedAt], [u].[Username]
+FROM [task_management].[Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2025-11-27 02:36:53.890 +07:00 [INF] User logged in successfully: anh@gmail.com
+2025-11-27 02:36:53.903 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.DTOs.AuthResponseDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:36:53.925 +07:00 [INF] Executed action ManageTask.API.Controllers.AuthController.Login (ManageTask.API) in 760.583ms
+2025-11-27 02:36:53.930 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 02:36:53.935 +07:00 [INF] HTTP POST /api/Auth/login responded 200 in 953.7472 ms
+2025-11-27 02:36:53.942 +07:00 [INF] Request finished HTTP/2 POST https://localhost:7249/api/Auth/login - 200 null application/json; charset=utf-8 1022.7952ms
+2025-11-27 02:37:11.858 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 02:37:11.880 +07:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-11-27 02:37:11.889 +07:00 [INF] AuthenticationScheme: Bearer was challenged.
+2025-11-27 02:37:11.892 +07:00 [INF] HTTP GET /api/Tasks responded 401 in 25.6230 ms
+2025-11-27 02:37:11.894 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 401 0 null 38.3326ms
+2025-11-27 02:37:18.309 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 02:37:18.395 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:37:18.404 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks() on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:37:18.516 +07:00 [INF] Executed DbCommand (13ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+WHERE [t].[UserId] = @__userId_0
+ORDER BY [t].[CreatedAt] DESC
+2025-11-27 02:37:18.543 +07:00 [INF] User 1 retrieved their tasks
+2025-11-27 02:37:18.545 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[System.Collections.Generic.IEnumerable`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-11-27 02:37:18.555 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 144.6928ms
+2025-11-27 02:37:18.561 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:37:18.564 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 248.8630 ms
+2025-11-27 02:37:18.567 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 200 null application/json; charset=utf-8 258.8148ms
+2025-11-27 02:37:44.048 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks/2 - null null
+2025-11-27 02:37:44.070 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API)'
+2025-11-27 02:37:44.075 +07:00 [INF] Route matched with {action = "GetTask", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetTask(Int32) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:37:44.123 +07:00 [INF] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+WHERE [t].[Id] = @__p_0
+2025-11-27 02:37:44.128 +07:00 [WRN] User 1 attempted to access task 2 belonging to user 2
+2025-11-27 02:37:44.263 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API) in 182.4216ms
+2025-11-27 02:37:44.272 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API)'
+2025-11-27 02:37:44.281 +07:00 [ERR] HTTP GET /api/Tasks/2 responded 500 in 215.3772 ms
+ManageTask.API.Exceptions.ForbiddenException: You don't have permission to access this task
+   at ManageTask.API.Controllers.TasksController.GetTask(Int32 id) in D:\huy\Manage_Task\Manage_Task\Controllers\TasksController.cs:line 73
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2025-11-27 02:37:44.639 +07:00 [ERR] An unhandled exception occurred: You don't have permission to access this task
+ManageTask.API.Exceptions.ForbiddenException: You don't have permission to access this task
+   at ManageTask.API.Controllers.TasksController.GetTask(Int32 id) in D:\huy\Manage_Task\Manage_Task\Controllers\TasksController.cs:line 73
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at ManageTask.API.Middleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in D:\huy\Manage_Task\Manage_Task\Middleware\GlobalExceptionMiddleware.cs:line 28
+2025-11-27 02:37:44.661 +07:00 [WRN] Forbidden: You don't have permission to access this task
+2025-11-27 02:37:44.669 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks/2 - 403 null application/json 621.8288ms
+2025-11-27 02:38:53.115 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks/3 - null null
+2025-11-27 02:38:53.129 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API)'
+2025-11-27 02:38:53.132 +07:00 [INF] Route matched with {action = "GetTask", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetTask(Int32) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:38:53.150 +07:00 [INF] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+WHERE [t].[Id] = @__p_0
+2025-11-27 02:38:53.156 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:38:53.162 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API) in 22.6885ms
+2025-11-27 02:38:53.174 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API)'
+2025-11-27 02:38:53.177 +07:00 [INF] HTTP GET /api/Tasks/3 responded 200 in 49.5610 ms
+2025-11-27 02:38:53.180 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks/3 - 200 null application/json; charset=utf-8 66.7673ms
+2025-11-27 02:39:01.579 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks/2 - null null
+2025-11-27 02:39:01.587 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API)'
+2025-11-27 02:39:01.605 +07:00 [INF] Route matched with {action = "GetTask", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetTask(Int32) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:39:01.618 +07:00 [INF] Executed DbCommand (6ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+WHERE [t].[Id] = @__p_0
+2025-11-27 02:39:01.634 +07:00 [WRN] User 1 attempted to access task 2 belonging to user 2
+2025-11-27 02:39:01.675 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API) in 64.7511ms
+2025-11-27 02:39:01.679 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API)'
+2025-11-27 02:39:01.682 +07:00 [ERR] HTTP GET /api/Tasks/2 responded 500 in 96.4767 ms
+ManageTask.API.Exceptions.ForbiddenException: You don't have permission to access this task
+   at ManageTask.API.Controllers.TasksController.GetTask(Int32 id) in D:\huy\Manage_Task\Manage_Task\Controllers\TasksController.cs:line 73
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2025-11-27 02:39:01.777 +07:00 [ERR] An unhandled exception occurred: You don't have permission to access this task
+ManageTask.API.Exceptions.ForbiddenException: You don't have permission to access this task
+   at ManageTask.API.Controllers.TasksController.GetTask(Int32 id) in D:\huy\Manage_Task\Manage_Task\Controllers\TasksController.cs:line 73
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at ManageTask.API.Middleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in D:\huy\Manage_Task\Manage_Task\Middleware\GlobalExceptionMiddleware.cs:line 28
+2025-11-27 02:39:01.796 +07:00 [WRN] Forbidden: You don't have permission to access this task
+2025-11-27 02:39:01.800 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks/2 - 403 null application/json 221.2861ms
+2025-11-27 02:49:24.960 +07:00 [INF] Starting ManageTask API...
+2025-11-27 02:49:27.323 +07:00 [INF] Executed DbCommand (25ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-27 02:49:27.434 +07:00 [INF] Executed DbCommand (88ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2025-11-27 02:49:27.683 +07:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [task_management].[Users] AS [u]
+        WHERE [u].[Email] = N'admin@taskmanager.com') THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-11-27 02:49:27.866 +07:00 [INF] User profile is available. Using 'C:\Users\THEANH\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-27 02:49:28.149 +07:00 [INF] Now listening on: https://localhost:7249
+2025-11-27 02:49:28.152 +07:00 [INF] Now listening on: http://localhost:5285
+2025-11-27 02:49:28.223 +07:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-27 02:49:28.225 +07:00 [INF] Hosting environment: Development
+2025-11-27 02:49:28.227 +07:00 [INF] Content root path: D:\huy\Manage_Task\Manage_Task
+2025-11-27 02:49:29.882 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/index.html - null null
+2025-11-27 02:49:30.139 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/index.html - 200 null text/html;charset=utf-8 261.5773ms
+2025-11-27 02:49:30.166 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - null null
+2025-11-27 02:49:30.181 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 15.1732ms
+2025-11-27 02:49:30.271 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_vs/browserLink - null null
+2025-11-27 02:49:30.342 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_vs/browserLink - 200 null text/javascript; charset=UTF-8 70.8712ms
+2025-11-27 02:49:30.740 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - null null
+2025-11-27 02:49:30.801 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 60.8386ms
+2025-11-27 02:49:36.512 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 02:49:36.635 +07:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-11-27 02:49:36.642 +07:00 [INF] AuthenticationScheme: Bearer was challenged.
+2025-11-27 02:49:36.648 +07:00 [INF] HTTP GET /api/Tasks responded 401 in 116.9124 ms
+2025-11-27 02:49:36.653 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 401 0 null 142.0985ms
+2025-11-27 02:50:17.747 +07:00 [INF] Request starting HTTP/2 POST https://localhost:7249/api/Auth/login - application/json 65
+2025-11-27 02:50:17.772 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 02:50:17.804 +07:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ManageTask.API.DTOs.LoginDto) on controller ManageTask.API.Controllers.AuthController (ManageTask.API).
+2025-11-27 02:50:18.039 +07:00 [INF] Executed DbCommand (51ms) [Parameters=[@__email_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[Role], [u].[UpdatedAt], [u].[Username]
+FROM [task_management].[Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2025-11-27 02:50:18.629 +07:00 [INF] User logged in successfully: admin@taskmanager.com
+2025-11-27 02:50:18.639 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.DTOs.AuthResponseDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:50:18.661 +07:00 [INF] Executed action ManageTask.API.Controllers.AuthController.Login (ManageTask.API) in 848.2252ms
+2025-11-27 02:50:18.666 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 02:50:18.669 +07:00 [INF] HTTP POST /api/Auth/login responded 200 in 905.9267 ms
+2025-11-27 02:50:18.675 +07:00 [INF] Request finished HTTP/2 POST https://localhost:7249/api/Auth/login - 200 null application/json; charset=utf-8 927.7055ms
+2025-11-27 02:50:41.334 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 02:50:41.354 +07:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-11-27 02:50:41.356 +07:00 [INF] AuthenticationScheme: Bearer was challenged.
+2025-11-27 02:50:41.359 +07:00 [INF] HTTP GET /api/Tasks responded 401 in 7.9101 ms
+2025-11-27 02:50:41.361 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 401 0 null 27.8413ms
+2025-11-27 02:50:54.295 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 02:50:54.362 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:50:54.380 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:50:54.520 +07:00 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 02:50:54.544 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 02:50:54.550 +07:00 [INF] Retrieved 2 tasks (Page 1/1)
+2025-11-27 02:50:54.554 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:50:54.563 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 176.3851ms
+2025-11-27 02:50:54.566 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:50:54.569 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 265.2679 ms
+2025-11-27 02:50:54.572 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 200 null application/json; charset=utf-8 276.7031ms
+2025-11-27 02:56:15.807 +07:00 [INF] Starting ManageTask API...
+2025-11-27 02:57:03.538 +07:00 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-27 02:57:03.701 +07:00 [INF] Executed DbCommand (106ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2025-11-27 02:57:03.976 +07:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [task_management].[Users] AS [u]
+        WHERE [u].[Email] = N'admin@taskmanager.com') THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-11-27 02:57:04.153 +07:00 [INF] User profile is available. Using 'C:\Users\THEANH\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-27 02:57:04.441 +07:00 [INF] Now listening on: https://localhost:7249
+2025-11-27 02:57:04.444 +07:00 [INF] Now listening on: http://localhost:5285
+2025-11-27 02:57:04.767 +07:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-27 02:57:04.769 +07:00 [INF] Hosting environment: Development
+2025-11-27 02:57:04.771 +07:00 [INF] Content root path: D:\huy\Manage_Task\Manage_Task
+2025-11-27 02:57:05.450 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/index.html - null null
+2025-11-27 02:57:05.674 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/index.html - 200 null text/html;charset=utf-8 227.9181ms
+2025-11-27 02:57:05.709 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - null null
+2025-11-27 02:57:05.892 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 182.4243ms
+2025-11-27 02:57:05.905 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_vs/browserLink - null null
+2025-11-27 02:57:06.004 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_vs/browserLink - 200 null text/javascript; charset=UTF-8 99.3581ms
+2025-11-27 02:57:06.152 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/index.html - null null
+2025-11-27 02:57:06.204 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/index.html - 200 null text/html;charset=utf-8 51.3209ms
+2025-11-27 02:57:06.259 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - null null
+2025-11-27 02:57:06.281 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 21.8003ms
+2025-11-27 02:57:06.374 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_vs/browserLink - null null
+2025-11-27 02:57:06.412 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_vs/browserLink - 200 null text/javascript; charset=UTF-8 37.6407ms
+2025-11-27 02:57:06.510 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - null null
+2025-11-27 02:57:06.586 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 75.6177ms
+2025-11-27 02:57:06.824 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - null null
+2025-11-27 02:57:06.845 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 20.8205ms
+2025-11-27 02:57:14.539 +07:00 [INF] Request starting HTTP/2 POST https://localhost:7249/api/Auth/login - application/json 65
+2025-11-27 02:57:14.641 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 02:57:14.671 +07:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ManageTask.API.DTOs.LoginDto) on controller ManageTask.API.Controllers.AuthController (ManageTask.API).
+2025-11-27 02:57:14.889 +07:00 [INF] Executed DbCommand (72ms) [Parameters=[@__email_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[Role], [u].[UpdatedAt], [u].[Username]
+FROM [task_management].[Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2025-11-27 02:57:15.442 +07:00 [INF] User logged in successfully: admin@taskmanager.com
+2025-11-27 02:57:15.453 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.DTOs.AuthResponseDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:57:15.482 +07:00 [INF] Executed action ManageTask.API.Controllers.AuthController.Login (ManageTask.API) in 803.3913ms
+2025-11-27 02:57:15.486 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 02:57:15.493 +07:00 [INF] HTTP POST /api/Auth/login responded 200 in 940.3316 ms
+2025-11-27 02:57:15.501 +07:00 [INF] Request finished HTTP/2 POST https://localhost:7249/api/Auth/login - 200 null application/json; charset=utf-8 962.2872ms
+2025-11-27 02:57:26.974 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 02:57:27.055 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:57:27.065 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:57:27.166 +07:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 02:57:27.191 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 02:57:27.200 +07:00 [INF] Retrieved 2 tasks (Page 1/1)
+2025-11-27 02:57:27.203 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:57:27.214 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 140.927ms
+2025-11-27 02:57:27.219 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:57:27.221 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 236.4385 ms
+2025-11-27 02:57:27.225 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 200 null application/json; charset=utf-8 251.4307ms
+2025-11-27 02:57:36.326 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Status=0 - null null
+2025-11-27 02:57:36.381 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:57:36.391 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:57:36.428 +07:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 02:57:36.434 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 02:57:36.435 +07:00 [INF] Retrieved 2 tasks (Page 1/1)
+2025-11-27 02:57:36.438 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:57:36.442 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 40.7255ms
+2025-11-27 02:57:36.444 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:57:36.445 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 113.5666 ms
+2025-11-27 02:57:36.449 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Status=0 - 200 null application/json; charset=utf-8 122.5803ms
+2025-11-27 02:57:42.840 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Status=2 - null null
+2025-11-27 02:57:42.851 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:57:42.854 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:57:42.878 +07:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 02:57:42.887 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 02:57:42.891 +07:00 [INF] Retrieved 0 tasks (Page 1/0)
+2025-11-27 02:57:42.893 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:57:42.895 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 27.4868ms
+2025-11-27 02:57:42.899 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:57:42.900 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 54.1429 ms
+2025-11-27 02:57:42.903 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Status=2 - 200 null application/json; charset=utf-8 62.6667ms
+2025-11-27 02:57:52.861 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Status=2&SortBy=1 - null null
+2025-11-27 02:57:52.869 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:57:52.873 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:57:52.885 +07:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 02:57:52.894 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 02:57:52.896 +07:00 [INF] Retrieved 0 tasks (Page 1/0)
+2025-11-27 02:57:52.901 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:57:52.904 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 25.7808ms
+2025-11-27 02:57:52.908 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:57:52.912 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 44.6322 ms
+2025-11-27 02:57:52.915 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Status=2&SortBy=1 - 200 null application/json; charset=utf-8 55.0938ms
+2025-11-27 02:58:54.939 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Status=2&SortBy=0 - null null
+2025-11-27 02:58:54.947 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:58:54.950 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:58:54.968 +07:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 02:58:54.975 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 02:58:54.977 +07:00 [INF] Retrieved 0 tasks (Page 1/0)
+2025-11-27 02:58:54.982 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:58:54.986 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 26.0729ms
+2025-11-27 02:58:54.989 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:58:54.993 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 47.6443 ms
+2025-11-27 02:58:54.998 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Status=2&SortBy=0 - 200 null application/json; charset=utf-8 59.317ms
+2025-11-27 02:58:58.837 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Status=0&SortBy=0 - null null
+2025-11-27 02:58:58.845 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:58:58.849 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:58:58.860 +07:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 02:58:58.878 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 02:58:58.885 +07:00 [INF] Retrieved 2 tasks (Page 1/1)
+2025-11-27 02:58:58.896 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:58:58.902 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 46.4328ms
+2025-11-27 02:58:58.907 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:58:58.911 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 67.1052 ms
+2025-11-27 02:58:58.915 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Status=0&SortBy=0 - 200 null application/json; charset=utf-8 78.4213ms
+2025-11-27 02:59:05.740 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Status=0&SortBy=0&SortOrder=1 - null null
+2025-11-27 02:59:05.749 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:59:05.752 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:59:05.765 +07:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 02:59:05.772 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 02:59:05.773 +07:00 [INF] Retrieved 2 tasks (Page 1/1)
+2025-11-27 02:59:05.775 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:59:05.780 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 20.129ms
+2025-11-27 02:59:05.783 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:59:05.784 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 37.2297 ms
+2025-11-27 02:59:05.788 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Status=0&SortBy=0&SortOrder=1 - 200 null application/json; charset=utf-8 48.386ms
+2025-11-27 02:59:10.570 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Status=0&SortBy=0&SortOrder=0 - null null
+2025-11-27 02:59:10.610 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:59:10.613 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 02:59:10.624 +07:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 02:59:10.632 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 02:59:10.633 +07:00 [INF] Retrieved 2 tasks (Page 1/1)
+2025-11-27 02:59:10.635 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 02:59:10.638 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 17.9307ms
+2025-11-27 02:59:10.642 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 02:59:10.643 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 35.8841 ms
+2025-11-27 02:59:10.646 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Status=0&SortBy=0&SortOrder=0 - 200 null application/json; charset=utf-8 76.0884ms
+2025-11-27 03:01:05.735 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Page=1&PageSize=1&Status=0&SortBy=0&SortOrder=0 - null null
+2025-11-27 03:01:05.755 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:01:05.759 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 03:01:05.784 +07:00 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 03:01:05.791 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 03:01:05.794 +07:00 [INF] Retrieved 1 tasks (Page 1/2)
+2025-11-27 03:01:05.796 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:01:05.802 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 36.2028ms
+2025-11-27 03:01:05.815 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:01:05.817 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 65.4733 ms
+2025-11-27 03:01:05.821 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Page=1&PageSize=1&Status=0&SortBy=0&SortOrder=0 - 200 null application/json; charset=utf-8 87.0911ms
+2025-11-27 03:01:09.161 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Page=2&PageSize=1&Status=0&SortBy=0&SortOrder=0 - null null
+2025-11-27 03:01:09.171 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:01:09.174 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 03:01:09.193 +07:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 03:01:09.200 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 03:01:09.204 +07:00 [INF] Retrieved 1 tasks (Page 2/2)
+2025-11-27 03:01:09.207 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:01:09.215 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 28.125ms
+2025-11-27 03:01:09.218 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:01:09.221 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 52.1733 ms
+2025-11-27 03:01:09.224 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Page=2&PageSize=1&Status=0&SortBy=0&SortOrder=0 - 200 null application/json; charset=utf-8 63.371ms
+2025-11-27 03:01:16.093 +07:00 [INF] Request starting HTTP/2 POST https://localhost:7249/api/Auth/login - application/json 54
+2025-11-27 03:01:16.111 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 03:01:16.113 +07:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ManageTask.API.DTOs.LoginDto) on controller ManageTask.API.Controllers.AuthController (ManageTask.API).
+2025-11-27 03:01:16.127 +07:00 [INF] Executed DbCommand (4ms) [Parameters=[@__email_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[Role], [u].[UpdatedAt], [u].[Username]
+FROM [task_management].[Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2025-11-27 03:01:16.443 +07:00 [INF] User logged in successfully: anh@gmail.com
+2025-11-27 03:01:16.448 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.DTOs.AuthResponseDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:01:16.453 +07:00 [INF] Executed action ManageTask.API.Controllers.AuthController.Login (ManageTask.API) in 336.0672ms
+2025-11-27 03:01:16.457 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 03:01:16.459 +07:00 [INF] HTTP POST /api/Auth/login responded 200 in 350.1598 ms
+2025-11-27 03:01:16.463 +07:00 [INF] Request finished HTTP/2 POST https://localhost:7249/api/Auth/login - 200 null application/json; charset=utf-8 370.8285ms
+2025-11-27 03:01:18.752 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/index.html - null null
+2025-11-27 03:01:18.775 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/index.html - 200 null text/html;charset=utf-8 22.8267ms
+2025-11-27 03:01:18.816 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_vs/browserLink - null null
+2025-11-27 03:01:18.817 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - null null
+2025-11-27 03:01:18.832 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 15.2618ms
+2025-11-27 03:01:18.850 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_vs/browserLink - 200 null text/javascript; charset=UTF-8 33.8623ms
+2025-11-27 03:01:19.116 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - null null
+2025-11-27 03:01:19.137 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 20.8996ms
+2025-11-27 03:01:26.131 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 03:01:26.156 +07:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-11-27 03:01:26.165 +07:00 [INF] AuthenticationScheme: Bearer was challenged.
+2025-11-27 03:01:26.168 +07:00 [INF] HTTP GET /api/Tasks responded 401 in 15.5482 ms
+2025-11-27 03:01:26.174 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 401 0 null 42.7903ms
+2025-11-27 03:01:35.343 +07:00 [INF] Request starting HTTP/2 POST https://localhost:7249/api/Auth/login - application/json 54
+2025-11-27 03:01:35.350 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 03:01:35.352 +07:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ManageTask.API.DTOs.LoginDto) on controller ManageTask.API.Controllers.AuthController (ManageTask.API).
+2025-11-27 03:01:35.365 +07:00 [INF] Executed DbCommand (3ms) [Parameters=[@__email_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[Role], [u].[UpdatedAt], [u].[Username]
+FROM [task_management].[Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2025-11-27 03:01:35.534 +07:00 [INF] User logged in successfully: anh@gmail.com
+2025-11-27 03:01:35.538 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.DTOs.AuthResponseDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:01:35.540 +07:00 [INF] Executed action ManageTask.API.Controllers.AuthController.Login (ManageTask.API) in 184.6112ms
+2025-11-27 03:01:35.544 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 03:01:35.546 +07:00 [INF] HTTP POST /api/Auth/login responded 200 in 195.9290 ms
+2025-11-27 03:01:35.551 +07:00 [INF] Request finished HTTP/2 POST https://localhost:7249/api/Auth/login - 200 null application/json; charset=utf-8 208.2736ms
+2025-11-27 03:01:47.758 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 03:01:47.768 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:01:47.770 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 03:01:47.799 +07:00 [INF] Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+WHERE [t].[UserId] = @__userId_0
+ORDER BY [t].[CreatedAt] DESC
+2025-11-27 03:01:47.814 +07:00 [INF] User 1 retrieved their tasks
+2025-11-27 03:01:47.821 +07:00 [INF] Retrieved 1 tasks (Page 1/1)
+2025-11-27 03:01:47.826 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:01:47.830 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 49.4784ms
+2025-11-27 03:01:47.834 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:01:47.835 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 68.6921 ms
+2025-11-27 03:01:47.840 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 200 null application/json; charset=utf-8 82.7684ms
+2025-11-27 03:01:55.343 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Page=2&PageSize=2 - null null
+2025-11-27 03:01:55.349 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:01:55.374 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.API.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 03:01:55.390 +07:00 [INF] Executed DbCommand (6ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+WHERE [t].[UserId] = @__userId_0
+ORDER BY [t].[CreatedAt] DESC
+2025-11-27 03:01:55.395 +07:00 [INF] User 1 retrieved their tasks
+2025-11-27 03:01:55.398 +07:00 [INF] Retrieved 0 tasks (Page 2/1)
+2025-11-27 03:01:55.402 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.API.Models.PagedResult`1[[ManageTask.API.DTOs.TaskDto, ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:01:55.405 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 23.2561ms
+2025-11-27 03:01:55.408 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:01:55.410 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 62.6191 ms
+2025-11-27 03:01:55.413 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Page=2&PageSize=2 - 200 null application/json; charset=utf-8 70.3709ms
+2025-11-27 03:21:19.599 +07:00 [INF] Starting ManageTask API...
+2025-11-27 03:21:20.749 +07:00 [FTL] Application terminated unexpectedly
+System.AggregateException: Some services are not able to be constructed (Error while validating the service descriptor 'ServiceType: ManageTask.Application.Interfaces.IAuthService Lifetime: Scoped ImplementationType: ManageTask.Application.Services.AuthService': Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.)
+ ---> System.InvalidOperationException: Error while validating the service descriptor 'ServiceType: ManageTask.Application.Interfaces.IAuthService Lifetime: Scoped ImplementationType: ManageTask.Application.Services.AuthService': Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.
+ ---> System.InvalidOperationException: Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateArgumentCallSites(ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain, ParameterInfo[] parameters, Boolean throwIfCallSiteNotFound)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateConstructorCallSite(ResultCache lifetime, ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.TryCreateExact(ServiceDescriptor descriptor, ServiceIdentifier serviceIdentifier, CallSiteChain callSiteChain, Int32 slot)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.GetCallSite(ServiceDescriptor serviceDescriptor, CallSiteChain callSiteChain)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.ValidateService(ServiceDescriptor descriptor)
+   --- End of inner exception stack trace ---
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.ValidateService(ServiceDescriptor descriptor)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider..ctor(ICollection`1 serviceDescriptors, ServiceProviderOptions options)
+   --- End of inner exception stack trace ---
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider..ctor(ICollection`1 serviceDescriptors, ServiceProviderOptions options)
+   at Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(IServiceCollection services, ServiceProviderOptions options)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\huy\Manage_Task\Manage_Task\Program.cs:line 166
+2025-11-27 03:21:33.839 +07:00 [INF] Starting ManageTask API...
+2025-11-27 03:21:35.375 +07:00 [FTL] Application terminated unexpectedly
+System.AggregateException: Some services are not able to be constructed (Error while validating the service descriptor 'ServiceType: ManageTask.Application.Interfaces.IAuthService Lifetime: Scoped ImplementationType: ManageTask.Application.Services.AuthService': Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.)
+ ---> System.InvalidOperationException: Error while validating the service descriptor 'ServiceType: ManageTask.Application.Interfaces.IAuthService Lifetime: Scoped ImplementationType: ManageTask.Application.Services.AuthService': Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.
+ ---> System.InvalidOperationException: Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateArgumentCallSites(ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain, ParameterInfo[] parameters, Boolean throwIfCallSiteNotFound)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateConstructorCallSite(ResultCache lifetime, ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.TryCreateExact(ServiceDescriptor descriptor, ServiceIdentifier serviceIdentifier, CallSiteChain callSiteChain, Int32 slot)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.GetCallSite(ServiceDescriptor serviceDescriptor, CallSiteChain callSiteChain)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.ValidateService(ServiceDescriptor descriptor)
+   --- End of inner exception stack trace ---
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.ValidateService(ServiceDescriptor descriptor)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider..ctor(ICollection`1 serviceDescriptors, ServiceProviderOptions options)
+   --- End of inner exception stack trace ---
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider..ctor(ICollection`1 serviceDescriptors, ServiceProviderOptions options)
+   at Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(IServiceCollection services, ServiceProviderOptions options)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\huy\Manage_Task\Manage_Task\Program.cs:line 166
+2025-11-27 03:22:05.960 +07:00 [INF] Starting ManageTask API...
+2025-11-27 03:22:06.178 +07:00 [FTL] Application terminated unexpectedly
+System.AggregateException: Some services are not able to be constructed (Error while validating the service descriptor 'ServiceType: ManageTask.Application.Interfaces.IAuthService Lifetime: Scoped ImplementationType: ManageTask.Application.Services.AuthService': Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.)
+ ---> System.InvalidOperationException: Error while validating the service descriptor 'ServiceType: ManageTask.Application.Interfaces.IAuthService Lifetime: Scoped ImplementationType: ManageTask.Application.Services.AuthService': Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.
+ ---> System.InvalidOperationException: Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateArgumentCallSites(ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain, ParameterInfo[] parameters, Boolean throwIfCallSiteNotFound)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateConstructorCallSite(ResultCache lifetime, ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.TryCreateExact(ServiceDescriptor descriptor, ServiceIdentifier serviceIdentifier, CallSiteChain callSiteChain, Int32 slot)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.GetCallSite(ServiceDescriptor serviceDescriptor, CallSiteChain callSiteChain)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.ValidateService(ServiceDescriptor descriptor)
+   --- End of inner exception stack trace ---
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.ValidateService(ServiceDescriptor descriptor)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider..ctor(ICollection`1 serviceDescriptors, ServiceProviderOptions options)
+   --- End of inner exception stack trace ---
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider..ctor(ICollection`1 serviceDescriptors, ServiceProviderOptions options)
+   at Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(IServiceCollection services, ServiceProviderOptions options)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\huy\Manage_Task\Manage_Task\Program.cs:line 166
+2025-11-27 03:22:15.424 +07:00 [INF] Starting ManageTask API...
+2025-11-27 03:22:16.993 +07:00 [FTL] Application terminated unexpectedly
+System.AggregateException: Some services are not able to be constructed (Error while validating the service descriptor 'ServiceType: ManageTask.Application.Interfaces.IAuthService Lifetime: Scoped ImplementationType: ManageTask.Application.Services.AuthService': Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.)
+ ---> System.InvalidOperationException: Error while validating the service descriptor 'ServiceType: ManageTask.Application.Interfaces.IAuthService Lifetime: Scoped ImplementationType: ManageTask.Application.Services.AuthService': Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.
+ ---> System.InvalidOperationException: Unable to resolve service for type 'ManageTask.Application.Interfaces.IJwtService' while attempting to activate 'ManageTask.Application.Services.AuthService'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateArgumentCallSites(ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain, ParameterInfo[] parameters, Boolean throwIfCallSiteNotFound)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateConstructorCallSite(ResultCache lifetime, ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.TryCreateExact(ServiceDescriptor descriptor, ServiceIdentifier serviceIdentifier, CallSiteChain callSiteChain, Int32 slot)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.GetCallSite(ServiceDescriptor serviceDescriptor, CallSiteChain callSiteChain)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.ValidateService(ServiceDescriptor descriptor)
+   --- End of inner exception stack trace ---
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.ValidateService(ServiceDescriptor descriptor)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider..ctor(ICollection`1 serviceDescriptors, ServiceProviderOptions options)
+   --- End of inner exception stack trace ---
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider..ctor(ICollection`1 serviceDescriptors, ServiceProviderOptions options)
+   at Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(IServiceCollection services, ServiceProviderOptions options)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\huy\Manage_Task\Manage_Task\Program.cs:line 166
+2025-11-27 03:24:22.680 +07:00 [INF] Starting ManageTask API...
+2025-11-27 03:24:29.825 +07:00 [INF] Executed DbCommand (35ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-27 03:24:29.949 +07:00 [INF] Executed DbCommand (92ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2025-11-27 03:24:30.438 +07:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [task_management].[Users] AS [u]
+        WHERE [u].[Email] = N'admin@taskmanager.com') THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-11-27 03:24:30.742 +07:00 [INF] User profile is available. Using 'C:\Users\THEANH\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-27 03:24:31.264 +07:00 [INF] Now listening on: https://localhost:7249
+2025-11-27 03:24:31.266 +07:00 [INF] Now listening on: http://localhost:5285
+2025-11-27 03:24:31.664 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/index.html - null null
+2025-11-27 03:24:31.815 +07:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-27 03:24:31.819 +07:00 [INF] Hosting environment: Development
+2025-11-27 03:24:31.822 +07:00 [INF] Content root path: D:\huy\Manage_Task\Manage_Task
+2025-11-27 03:24:32.402 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/index.html - 200 null text/html;charset=utf-8 751.4457ms
+2025-11-27 03:24:32.695 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_vs/browserLink - null null
+2025-11-27 03:24:32.695 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - null null
+2025-11-27 03:24:32.725 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 29.7858ms
+2025-11-27 03:24:32.870 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_vs/browserLink - 200 null text/javascript; charset=UTF-8 175.556ms
+2025-11-27 03:24:33.162 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/index.html - null null
+2025-11-27 03:24:33.207 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/index.html - 200 null text/html;charset=utf-8 44.5539ms
+2025-11-27 03:24:33.311 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - null null
+2025-11-27 03:24:33.457 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 145.8571ms
+2025-11-27 03:24:33.530 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_vs/browserLink - null null
+2025-11-27 03:24:33.586 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_vs/browserLink - 200 null text/javascript; charset=UTF-8 56.0733ms
+2025-11-27 03:24:33.833 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - null null
+2025-11-27 03:24:33.903 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 69.7898ms
+2025-11-27 03:24:34.211 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - null null
+2025-11-27 03:24:34.245 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 34.8892ms
+2025-11-27 03:25:34.612 +07:00 [INF] Starting ManageTask API...
+2025-11-27 03:25:38.350 +07:00 [INF] Executed DbCommand (34ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-27 03:25:38.457 +07:00 [INF] Executed DbCommand (82ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2025-11-27 03:25:38.797 +07:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [task_management].[Users] AS [u]
+        WHERE [u].[Email] = N'admin@taskmanager.com') THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-11-27 03:25:39.139 +07:00 [INF] User profile is available. Using 'C:\Users\THEANH\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-27 03:25:39.557 +07:00 [INF] Now listening on: https://localhost:7249
+2025-11-27 03:25:39.559 +07:00 [INF] Now listening on: http://localhost:5285
+2025-11-27 03:25:39.981 +07:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-27 03:25:39.983 +07:00 [INF] Hosting environment: Development
+2025-11-27 03:25:39.985 +07:00 [INF] Content root path: D:\huy\Manage_Task\Manage_Task
+2025-11-27 03:25:40.689 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/index.html - null null
+2025-11-27 03:25:41.254 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/index.html - 200 null text/html;charset=utf-8 575.7836ms
+2025-11-27 03:25:41.357 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - null null
+2025-11-27 03:25:41.474 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 117.3586ms
+2025-11-27 03:25:41.650 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_vs/browserLink - null null
+2025-11-27 03:25:41.871 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_vs/browserLink - 200 null text/javascript; charset=UTF-8 220.8212ms
+2025-11-27 03:25:42.469 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - null null
+2025-11-27 03:25:42.726 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 257.1761ms
+2025-11-27 03:25:45.781 +07:00 [INF] Request starting HTTP/2 POST https://localhost:7249/api/Auth/login - application/json 54
+2025-11-27 03:25:48.284 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 03:25:48.329 +07:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ManageTask.Application.DTOs.LoginDto) on controller ManageTask.API.Controllers.AuthController (ManageTask.API).
+2025-11-27 03:25:48.763 +07:00 [INF] Executed DbCommand (166ms) [Parameters=[@__email_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[Role], [u].[UpdatedAt], [u].[Username]
+FROM [task_management].[Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2025-11-27 03:25:49.776 +07:00 [INF] User logged in successfully: anh@gmail.com
+2025-11-27 03:25:49.791 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.Application.DTOs.AuthResponseDto, ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:25:49.814 +07:00 [INF] Executed action ManageTask.API.Controllers.AuthController.Login (ManageTask.API) in 1471.5087ms
+2025-11-27 03:25:49.818 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 03:25:49.826 +07:00 [INF] HTTP POST /api/Auth/login responded 200 in 3945.8717 ms
+2025-11-27 03:25:49.833 +07:00 [INF] Request finished HTTP/2 POST https://localhost:7249/api/Auth/login - 200 null application/json; charset=utf-8 4052.0009ms
+2025-11-27 03:26:05.181 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 03:26:05.373 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:26:05.389 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.Application.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 03:26:05.588 +07:00 [INF] Executed DbCommand (16ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+WHERE [t].[UserId] = @__userId_0
+ORDER BY [t].[CreatedAt] DESC
+2025-11-27 03:26:05.630 +07:00 [INF] User 1 retrieved their tasks
+2025-11-27 03:26:05.642 +07:00 [INF] Retrieved 1 tasks (Page 1/1)
+2025-11-27 03:26:05.648 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.Application.Models.PagedResult`1[[ManageTask.Application.DTOs.TaskDto, ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:26:05.670 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 275.1929ms
+2025-11-27 03:26:05.674 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:26:05.682 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 493.2510 ms
+2025-11-27 03:26:05.700 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 200 null application/json; charset=utf-8 519.7348ms
+2025-11-27 03:26:15.146 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks?Page=2&PageSize=1 - null null
+2025-11-27 03:26:15.163 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:26:15.168 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.Application.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 03:26:15.225 +07:00 [INF] Executed DbCommand (9ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+WHERE [t].[UserId] = @__userId_0
+ORDER BY [t].[CreatedAt] DESC
+2025-11-27 03:26:15.235 +07:00 [INF] User 1 retrieved their tasks
+2025-11-27 03:26:15.239 +07:00 [INF] Retrieved 0 tasks (Page 2/1)
+2025-11-27 03:26:15.247 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.Application.Models.PagedResult`1[[ManageTask.Application.DTOs.TaskDto, ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:26:15.253 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 76.0453ms
+2025-11-27 03:26:15.259 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:26:15.264 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 111.4365 ms
+2025-11-27 03:26:15.269 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks?Page=2&PageSize=1 - 200 null application/json; charset=utf-8 123.0811ms
+2025-11-27 03:26:26.735 +07:00 [INF] Request starting HTTP/2 POST https://localhost:7249/api/Auth/login - application/json 65
+2025-11-27 03:26:26.781 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 03:26:26.791 +07:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ManageTask.Application.DTOs.LoginDto) on controller ManageTask.API.Controllers.AuthController (ManageTask.API).
+2025-11-27 03:26:26.831 +07:00 [INF] Executed DbCommand (7ms) [Parameters=[@__email_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[Role], [u].[UpdatedAt], [u].[Username]
+FROM [task_management].[Users] AS [u]
+WHERE [u].[Email] = @__email_0
+2025-11-27 03:26:27.265 +07:00 [INF] User logged in successfully: admin@taskmanager.com
+2025-11-27 03:26:27.269 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.Application.DTOs.AuthResponseDto, ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:26:27.275 +07:00 [INF] Executed action ManageTask.API.Controllers.AuthController.Login (ManageTask.API) in 456.9851ms
+2025-11-27 03:26:27.280 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.AuthController.Login (ManageTask.API)'
+2025-11-27 03:26:27.283 +07:00 [INF] HTTP POST /api/Auth/login responded 200 in 502.5056 ms
+2025-11-27 03:26:27.303 +07:00 [INF] Request finished HTTP/2 POST https://localhost:7249/api/Auth/login - 200 null application/json; charset=utf-8 568.4137ms
+2025-11-27 03:26:41.951 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 03:26:41.960 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:26:41.964 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.Application.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 03:26:42.004 +07:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 03:26:42.012 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 03:26:42.017 +07:00 [INF] Retrieved 2 tasks (Page 1/1)
+2025-11-27 03:26:42.020 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.Application.Models.PagedResult`1[[ManageTask.Application.DTOs.TaskDto, ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:26:42.025 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 44.848ms
+2025-11-27 03:26:42.029 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:26:42.032 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 75.4022 ms
+2025-11-27 03:26:42.039 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 200 null application/json; charset=utf-8 88.6442ms
+2025-11-27 03:26:54.316 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks/2 - null null
+2025-11-27 03:26:54.353 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API)'
+2025-11-27 03:26:54.367 +07:00 [INF] Route matched with {action = "GetTask", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetTask(Int32) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 03:26:54.448 +07:00 [INF] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+WHERE [t].[Id] = @__p_0
+2025-11-27 03:26:54.455 +07:00 [WRN] User 1 attempted to access task 2 belonging to user 2
+2025-11-27 03:26:54.788 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API) in 414.9714ms
+2025-11-27 03:26:54.791 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetTask (ManageTask.API)'
+2025-11-27 03:26:54.794 +07:00 [ERR] HTTP GET /api/Tasks/2 responded 500 in 443.4676 ms
+ManageTask.API.Exceptions.ForbiddenException: You don't have permission to access this task
+   at ManageTask.API.Controllers.TasksController.GetTask(Int32 id) in D:\huy\Manage_Task\Manage_Task\Controllers\TasksController.cs:line 47
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2025-11-27 03:26:55.049 +07:00 [ERR] An unhandled exception occurred: You don't have permission to access this task
+ManageTask.API.Exceptions.ForbiddenException: You don't have permission to access this task
+   at ManageTask.API.Controllers.TasksController.GetTask(Int32 id) in D:\huy\Manage_Task\Manage_Task\Controllers\TasksController.cs:line 47
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at ManageTask.API.Middleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in D:\huy\Manage_Task\Manage_Task\Middleware\GlobalExceptionMiddleware.cs:line 28
+2025-11-27 03:26:55.079 +07:00 [WRN] Forbidden: You don't have permission to access this task
+2025-11-27 03:26:55.089 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks/2 - 403 null application/json 773.96ms
+2025-11-27 03:27:43.305 +07:00 [INF] Request starting HTTP/2 DELETE https://localhost:7249/api/Tasks/2 - null null
+2025-11-27 03:27:43.312 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.DeleteTask (ManageTask.API)'
+2025-11-27 03:27:43.319 +07:00 [INF] Route matched with {action = "DeleteTask", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] DeleteTask(Int32) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 03:27:43.332 +07:00 [INF] Executed DbCommand (6ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+WHERE [t].[Id] = @__p_0
+2025-11-27 03:27:43.344 +07:00 [WRN] User 1 attempted to delete task 2 belonging to user 2
+2025-11-27 03:27:43.535 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.DeleteTask (ManageTask.API) in 213.6617ms
+2025-11-27 03:27:43.539 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.DeleteTask (ManageTask.API)'
+2025-11-27 03:27:43.542 +07:00 [ERR] HTTP DELETE /api/Tasks/2 responded 500 in 230.8493 ms
+ManageTask.API.Exceptions.ForbiddenException: You don't have permission to delete this task
+   at ManageTask.API.Controllers.TasksController.DeleteTask(Int32 id) in D:\huy\Manage_Task\Manage_Task\Controllers\TasksController.cs:line 97
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2025-11-27 03:27:43.748 +07:00 [ERR] An unhandled exception occurred: You don't have permission to delete this task
+ManageTask.API.Exceptions.ForbiddenException: You don't have permission to delete this task
+   at ManageTask.API.Controllers.TasksController.DeleteTask(Int32 id) in D:\huy\Manage_Task\Manage_Task\Controllers\TasksController.cs:line 97
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at ManageTask.API.Middleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in D:\huy\Manage_Task\Manage_Task\Middleware\GlobalExceptionMiddleware.cs:line 28
+2025-11-27 03:27:43.859 +07:00 [WRN] Forbidden: You don't have permission to delete this task
+2025-11-27 03:27:43.864 +07:00 [INF] Request finished HTTP/2 DELETE https://localhost:7249/api/Tasks/2 - 403 null application/json 562.8301ms
+2025-11-27 03:48:32.842 +07:00 [INF] Starting ManageTask API...
+2025-11-27 03:48:38.872 +07:00 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-11-27 03:48:38.997 +07:00 [INF] Executed DbCommand (98ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2025-11-27 03:48:39.379 +07:00 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [task_management].[Users] AS [u]
+        WHERE [u].[Email] = N'admin@taskmanager.com') THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-11-27 03:48:39.579 +07:00 [INF] User profile is available. Using 'C:\Users\THEANH\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-27 03:48:40.121 +07:00 [INF] Now listening on: https://localhost:7249
+2025-11-27 03:48:40.124 +07:00 [INF] Now listening on: http://localhost:5285
+2025-11-27 03:48:40.267 +07:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-27 03:48:40.271 +07:00 [INF] Hosting environment: Development
+2025-11-27 03:48:40.274 +07:00 [INF] Content root path: D:\huy\Manage_Task\Manage_Task
+2025-11-27 03:48:41.370 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/index.html - null null
+2025-11-27 03:48:42.048 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/index.html - 200 null text/html;charset=utf-8 689.9121ms
+2025-11-27 03:48:42.118 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - null null
+2025-11-27 03:48:42.154 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 38.3562ms
+2025-11-27 03:48:42.261 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/_vs/browserLink - null null
+2025-11-27 03:48:42.371 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/_vs/browserLink - 200 null text/javascript; charset=UTF-8 110.3151ms
+2025-11-27 03:48:42.896 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - null null
+2025-11-27 03:48:42.950 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 54.3863ms
+2025-11-27 03:48:48.686 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 03:48:50.675 +07:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-11-27 03:48:50.687 +07:00 [INF] AuthenticationScheme: Bearer was challenged.
+2025-11-27 03:48:50.694 +07:00 [INF] HTTP GET /api/Tasks responded 401 in 1989.6136 ms
+2025-11-27 03:48:50.698 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 401 0 null 2012.6395ms
+2025-11-27 03:49:05.017 +07:00 [INF] Request starting HTTP/2 GET https://localhost:7249/api/Tasks - null null
+2025-11-27 03:49:05.186 +07:00 [INF] Executing endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:49:05.237 +07:00 [INF] Route matched with {action = "GetAllTasks", controller = "Tasks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTasks(ManageTask.Application.DTOs.TaskQueryDto) on controller ManageTask.API.Controllers.TasksController (ManageTask.API).
+2025-11-27 03:49:05.481 +07:00 [INF] Executed DbCommand (34ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[DueDate], [t].[IsCompleted], [t].[Title], [t].[UpdatedAt], [t].[UserId]
+FROM [task_management].[Tasks] AS [t]
+2025-11-27 03:49:05.613 +07:00 [INF] Admin retrieved all tasks
+2025-11-27 03:49:05.621 +07:00 [INF] Retrieved 2 tasks (Page 1/1)
+2025-11-27 03:49:05.639 +07:00 [INF] Executing OkObjectResult, writing value of type 'ManageTask.API.Models.ApiResponse`1[[ManageTask.Application.Models.PagedResult`1[[ManageTask.Application.DTOs.TaskDto, ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], ManageTask.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-27 03:49:05.676 +07:00 [INF] Executed action ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API) in 424.7478ms
+2025-11-27 03:49:05.679 +07:00 [INF] Executed endpoint 'ManageTask.API.Controllers.TasksController.GetAllTasks (ManageTask.API)'
+2025-11-27 03:49:05.682 +07:00 [INF] HTTP GET /api/Tasks responded 200 in 659.8618 ms
+2025-11-27 03:49:05.688 +07:00 [INF] Request finished HTTP/2 GET https://localhost:7249/api/Tasks - 200 null application/json; charset=utf-8 671.4146ms

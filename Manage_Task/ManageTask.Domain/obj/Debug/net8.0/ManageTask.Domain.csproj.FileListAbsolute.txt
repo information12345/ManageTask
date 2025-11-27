@@ -1,0 +1,11 @@
+d:\huy\Manage_Task\ManageTask.Domain\bin\Debug\net8.0\ManageTask.Domain.deps.json
+d:\huy\Manage_Task\ManageTask.Domain\bin\Debug\net8.0\ManageTask.Domain.dll
+d:\huy\Manage_Task\ManageTask.Domain\bin\Debug\net8.0\ManageTask.Domain.pdb
+d:\huy\Manage_Task\ManageTask.Domain\obj\Debug\net8.0\ManageTask.Domain.GeneratedMSBuildEditorConfig.editorconfig
+d:\huy\Manage_Task\ManageTask.Domain\obj\Debug\net8.0\ManageTask.Domain.AssemblyInfoInputs.cache
+d:\huy\Manage_Task\ManageTask.Domain\obj\Debug\net8.0\ManageTask.Domain.AssemblyInfo.cs
+d:\huy\Manage_Task\ManageTask.Domain\obj\Debug\net8.0\ManageTask.Domain.csproj.CoreCompileInputs.cache
+d:\huy\Manage_Task\ManageTask.Domain\obj\Debug\net8.0\ManageTask.Domain.dll
+d:\huy\Manage_Task\ManageTask.Domain\obj\Debug\net8.0\refint\ManageTask.Domain.dll
+d:\huy\Manage_Task\ManageTask.Domain\obj\Debug\net8.0\ManageTask.Domain.pdb
+d:\huy\Manage_Task\ManageTask.Domain\obj\Debug\net8.0\ref\ManageTask.Domain.dll

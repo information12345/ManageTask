@@ -1,0 +1,17 @@
+d:\huy\Manage_Task\ManageTask.Infrastructure\bin\Debug\net8.0\ManageTask.Infrastructure.deps.json
+d:\huy\Manage_Task\ManageTask.Infrastructure\bin\Debug\net8.0\ManageTask.Infrastructure.runtimeconfig.json
+d:\huy\Manage_Task\ManageTask.Infrastructure\bin\Debug\net8.0\ManageTask.Infrastructure.dll
+d:\huy\Manage_Task\ManageTask.Infrastructure\bin\Debug\net8.0\ManageTask.Infrastructure.pdb
+d:\huy\Manage_Task\ManageTask.Infrastructure\bin\Debug\net8.0\ManageTask.Domain.dll
+d:\huy\Manage_Task\ManageTask.Infrastructure\bin\Debug\net8.0\ManageTask.Domain.pdb
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\ManageTask.Infrastructure.csproj.AssemblyReference.cache
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\ManageTask.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\ManageTask.Infrastructure.AssemblyInfoInputs.cache
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\ManageTask.Infrastructure.AssemblyInfo.cs
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\ManageTask.Infrastructure.csproj.CoreCompileInputs.cache
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\ManageTa.3EE53B71.Up2Date
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\ManageTask.Infrastructure.dll
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\refint\ManageTask.Infrastructure.dll
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\ManageTask.Infrastructure.pdb
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\ManageTask.Infrastructure.genruntimeconfig.cache
+d:\huy\Manage_Task\ManageTask.Infrastructure\obj\Debug\net8.0\ref\ManageTask.Infrastructure.dll

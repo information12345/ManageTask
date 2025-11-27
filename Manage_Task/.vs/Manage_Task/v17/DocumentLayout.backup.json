@@ -1,0 +1,590 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\huy\\Manage_Task\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\controllers\\healthcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\controllers\\healthcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29D4DED0-540C-4B7F-B21E-52B4C2C350EF}|ManageTask.Tests\\ManageTask.Tests.csproj|d:\\huy\\manage_task\\managetask.tests\\services\\taskservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{29D4DED0-540C-4B7F-B21E-52B4C2C350EF}|ManageTask.Tests\\ManageTask.Tests.csproj|solutionrelative:managetask.tests\\services\\taskservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|d:\\huy\\manage_task\\managetask.infrastructure\\data\\taskmanagementdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|solutionrelative:managetask.infrastructure\\data\\taskmanagementdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29D4DED0-540C-4B7F-B21E-52B4C2C350EF}|ManageTask.Tests\\ManageTask.Tests.csproj|d:\\huy\\manage_task\\managetask.tests\\helpers\\testdbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{29D4DED0-540C-4B7F-B21E-52B4C2C350EF}|ManageTask.Tests\\ManageTask.Tests.csproj|solutionrelative:managetask.tests\\helpers\\testdbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29D4DED0-540C-4B7F-B21E-52B4C2C350EF}|ManageTask.Tests\\ManageTask.Tests.csproj|d:\\huy\\manage_task\\managetask.tests\\controllers\\authcontrollertests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{29D4DED0-540C-4B7F-B21E-52B4C2C350EF}|ManageTask.Tests\\ManageTask.Tests.csproj|solutionrelative:managetask.tests\\controllers\\authcontrollertests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29D4DED0-540C-4B7F-B21E-52B4C2C350EF}|ManageTask.Tests\\ManageTask.Tests.csproj|d:\\huy\\manage_task\\managetask.tests\\services\\authservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{29D4DED0-540C-4B7F-B21E-52B4C2C350EF}|ManageTask.Tests\\ManageTask.Tests.csproj|solutionrelative:managetask.tests\\services\\authservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E414AD85-4496-42A9-9AB0-B92160D63E24}|ManageTask.Application\\ManageTask.Application.csproj|d:\\huy\\manage_task\\managetask.application\\interfaces\\itaskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E414AD85-4496-42A9-9AB0-B92160D63E24}|ManageTask.Application\\ManageTask.Application.csproj|solutionrelative:managetask.application\\interfaces\\itaskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\controllers\\taskscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\controllers\\taskscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E414AD85-4496-42A9-9AB0-B92160D63E24}|ManageTask.Application\\ManageTask.Application.csproj|d:\\huy\\manage_task\\managetask.application\\services\\taskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E414AD85-4496-42A9-9AB0-B92160D63E24}|ManageTask.Application\\ManageTask.Application.csproj|solutionrelative:managetask.application\\services\\taskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E414AD85-4496-42A9-9AB0-B92160D63E24}|ManageTask.Application\\ManageTask.Application.csproj|d:\\huy\\manage_task\\managetask.application\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E414AD85-4496-42A9-9AB0-B92160D63E24}|ManageTask.Application\\ManageTask.Application.csproj|solutionrelative:managetask.application\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E414AD85-4496-42A9-9AB0-B92160D63E24}|ManageTask.Application\\ManageTask.Application.csproj|d:\\huy\\manage_task\\managetask.application\\dtos\\taskdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E414AD85-4496-42A9-9AB0-B92160D63E24}|ManageTask.Application\\ManageTask.Application.csproj|solutionrelative:managetask.application\\dtos\\taskdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|d:\\huy\\manage_task\\managetask.infrastructure\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|solutionrelative:managetask.infrastructure\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA50585-478E-4A8E-8DED-1A21EE362436}|ManageTask.Domain\\ManageTask.Domain.csproj|d:\\huy\\manage_task\\managetask.domain\\entities\\task.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA50585-478E-4A8E-8DED-1A21EE362436}|ManageTask.Domain\\ManageTask.Domain.csproj|solutionrelative:managetask.domain\\entities\\task.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|d:\\huy\\manage_task\\managetask.infrastructure\\repositories\\taskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|solutionrelative:managetask.infrastructure\\repositories\\taskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA50585-478E-4A8E-8DED-1A21EE362436}|ManageTask.Domain\\ManageTask.Domain.csproj|d:\\huy\\manage_task\\managetask.domain\\interfaces\\itaskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA50585-478E-4A8E-8DED-1A21EE362436}|ManageTask.Domain\\ManageTask.Domain.csproj|solutionrelative:managetask.domain\\interfaces\\itaskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|d:\\huy\\manage_task\\managetask.infrastructure\\data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|solutionrelative:managetask.infrastructure\\data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\middleware\\globalexceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\middleware\\globalexceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\controllers\\hellocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\controllers\\hellocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\controllers\\baseapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\controllers\\baseapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|d:\\huy\\manage_task\\managetask.infrastructure\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|solutionrelative:managetask.infrastructure\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA50585-478E-4A8E-8DED-1A21EE362436}|ManageTask.Domain\\ManageTask.Domain.csproj|d:\\huy\\manage_task\\managetask.domain\\interfaces\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA50585-478E-4A8E-8DED-1A21EE362436}|ManageTask.Domain\\ManageTask.Domain.csproj|solutionrelative:managetask.domain\\interfaces\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA50585-478E-4A8E-8DED-1A21EE362436}|ManageTask.Domain\\ManageTask.Domain.csproj|d:\\huy\\manage_task\\managetask.domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA50585-478E-4A8E-8DED-1A21EE362436}|ManageTask.Domain\\ManageTask.Domain.csproj|solutionrelative:managetask.domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA50585-478E-4A8E-8DED-1A21EE362436}|ManageTask.Domain\\ManageTask.Domain.csproj|d:\\huy\\manage_task\\managetask.domain\\interfaces\\igenericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA50585-478E-4A8E-8DED-1A21EE362436}|ManageTask.Domain\\ManageTask.Domain.csproj|solutionrelative:managetask.domain\\interfaces\\igenericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|d:\\huy\\manage_task\\managetask.infrastructure\\repositories\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|solutionrelative:managetask.infrastructure\\repositories\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|d:\\huy\\manage_task\\managetask.infrastructure\\migrations\\20251126183911_create_initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|solutionrelative:managetask.infrastructure\\migrations\\20251126183911_create_initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\services\\jwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\services\\jwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\managetask.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\managetask.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\managetask.api.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\managetask.api.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|d:\\huy\\manage_task\\managetask.infrastructure\\migrations\\20251126192155_add-role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDE3C7D7-60C4-4081-A90C-94BED65572B3}|ManageTask.Infrastructure\\ManageTask.Infrastructure.csproj|solutionrelative:managetask.infrastructure\\migrations\\20251126192155_add-role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|d:\\huy\\manage_task\\manage_task\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BEE89FFA-1870-4E94-9C17-63ABB1B7D771}|Manage_Task\\ManageTask.API.csproj|solutionrelative:manage_task\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "HealthController.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\Controllers\\HealthController.cs",
+              "RelativeDocumentMoniker": "Manage_Task\\Controllers\\HealthController.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\Controllers\\HealthController.cs",
+              "RelativeToolTip": "Manage_Task\\Controllers\\HealthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T21:10:27.211Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuthControllerTests.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Tests\\Controllers\\AuthControllerTests.cs",
+              "RelativeDocumentMoniker": "ManageTask.Tests\\Controllers\\AuthControllerTests.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Tests\\Controllers\\AuthControllerTests.cs",
+              "RelativeToolTip": "ManageTask.Tests\\Controllers\\AuthControllerTests.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T20:42:22.234Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TaskServiceTests.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Tests\\Services\\TaskServiceTests.cs",
+              "RelativeDocumentMoniker": "ManageTask.Tests\\Services\\TaskServiceTests.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Tests\\Services\\TaskServiceTests.cs",
+              "RelativeToolTip": "ManageTask.Tests\\Services\\TaskServiceTests.cs",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAAABgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T20:33:48.848Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AuthServiceTests.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Tests\\Services\\AuthServiceTests.cs",
+              "RelativeDocumentMoniker": "ManageTask.Tests\\Services\\AuthServiceTests.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Tests\\Services\\AuthServiceTests.cs",
+              "RelativeToolTip": "ManageTask.Tests\\Services\\AuthServiceTests.cs",
+              "ViewState": "AgIAAMYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T20:33:31.371Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TestDbContextFactory.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Tests\\Helpers\\TestDbContextFactory.cs",
+              "RelativeDocumentMoniker": "ManageTask.Tests\\Helpers\\TestDbContextFactory.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Tests\\Helpers\\TestDbContextFactory.cs",
+              "RelativeToolTip": "ManageTask.Tests\\Helpers\\TestDbContextFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T20:32:54.225Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ITaskService.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Application\\Interfaces\\ITaskService.cs",
+              "RelativeDocumentMoniker": "ManageTask.Application\\Interfaces\\ITaskService.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Application\\Interfaces\\ITaskService.cs",
+              "RelativeToolTip": "ManageTask.Application\\Interfaces\\ITaskService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T20:20:48.272Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "TaskService.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Application\\Services\\TaskService.cs",
+              "RelativeDocumentMoniker": "ManageTask.Application\\Services\\TaskService.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Application\\Services\\TaskService.cs",
+              "RelativeToolTip": "ManageTask.Application\\Services\\TaskService.cs",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T20:18:50.596Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "TaskDto.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Application\\DTOs\\TaskDto.cs",
+              "RelativeDocumentMoniker": "ManageTask.Application\\DTOs\\TaskDto.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Application\\DTOs\\TaskDto.cs",
+              "RelativeToolTip": "ManageTask.Application\\DTOs\\TaskDto.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T20:16:36.022Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ITaskRepository.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Domain\\Interfaces\\ITaskRepository.cs",
+              "RelativeDocumentMoniker": "ManageTask.Domain\\Interfaces\\ITaskRepository.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Domain\\Interfaces\\ITaskRepository.cs",
+              "RelativeToolTip": "ManageTask.Domain\\Interfaces\\ITaskRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T19:14:37.414Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "TaskRepository.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Repositories\\TaskRepository.cs",
+              "RelativeDocumentMoniker": "ManageTask.Infrastructure\\Repositories\\TaskRepository.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Repositories\\TaskRepository.cs",
+              "RelativeToolTip": "ManageTask.Infrastructure\\Repositories\\TaskRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:20:50.79Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TaskManagementDbContext.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Data\\TaskManagementDbContext.cs",
+              "RelativeDocumentMoniker": "ManageTask.Infrastructure\\Data\\TaskManagementDbContext.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Data\\TaskManagementDbContext.cs",
+              "RelativeToolTip": "ManageTask.Infrastructure\\Data\\TaskManagementDbContext.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:16:01.353Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Application\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "ManageTask.Application\\Services\\AuthService.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Application\\Services\\AuthService.cs",
+              "RelativeToolTip": "ManageTask.Application\\Services\\AuthService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T20:20:24.085Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "GenericRepository.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Repositories\\GenericRepository.cs",
+              "RelativeDocumentMoniker": "ManageTask.Infrastructure\\Repositories\\GenericRepository.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Repositories\\GenericRepository.cs",
+              "RelativeToolTip": "ManageTask.Infrastructure\\Repositories\\GenericRepository.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:20:51.646Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\Program.cs",
+              "RelativeDocumentMoniker": "Manage_Task\\Program.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\Program.cs",
+              "RelativeToolTip": "Manage_Task\\Program.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T17:56:10.639Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "TasksController.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\Controllers\\TasksController.cs",
+              "RelativeDocumentMoniker": "Manage_Task\\Controllers\\TasksController.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\Controllers\\TasksController.cs",
+              "RelativeToolTip": "Manage_Task\\Controllers\\TasksController.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAcwCcAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:21:37.326Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "GlobalExceptionMiddleware.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\Middleware\\GlobalExceptionMiddleware.cs",
+              "RelativeDocumentMoniker": "Manage_Task\\Middleware\\GlobalExceptionMiddleware.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\Middleware\\GlobalExceptionMiddleware.cs",
+              "RelativeToolTip": "Manage_Task\\Middleware\\GlobalExceptionMiddleware.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T19:34:07.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "BaseApiController.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\Controllers\\BaseApiController.cs",
+              "RelativeDocumentMoniker": "Manage_Task\\Controllers\\BaseApiController.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\Controllers\\BaseApiController.cs",
+              "RelativeToolTip": "Manage_Task\\Controllers\\BaseApiController.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T19:34:20.158Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Task.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Domain\\Entities\\Task.cs",
+              "RelativeDocumentMoniker": "ManageTask.Domain\\Entities\\Task.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Domain\\Entities\\Task.cs",
+              "RelativeToolTip": "ManageTask.Domain\\Entities\\Task.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:17:16.505Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "20251126192155_add-role.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Migrations\\20251126192155_add-role.cs",
+              "RelativeDocumentMoniker": "ManageTask.Infrastructure\\Migrations\\20251126192155_add-role.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Migrations\\20251126192155_add-role.cs",
+              "RelativeToolTip": "ManageTask.Infrastructure\\Migrations\\20251126192155_add-role.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T19:21:56.116Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DbSeeder.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Data\\DbSeeder.cs",
+              "RelativeDocumentMoniker": "ManageTask.Infrastructure\\Data\\DbSeeder.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Data\\DbSeeder.cs",
+              "RelativeToolTip": "ManageTask.Infrastructure\\Data\\DbSeeder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T19:23:32.138Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "HelloController.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\Controllers\\HelloController.cs",
+              "RelativeDocumentMoniker": "Manage_Task\\Controllers\\HelloController.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\Controllers\\HelloController.cs",
+              "RelativeToolTip": "Manage_Task\\Controllers\\HelloController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:31:49.622Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "20251126183911_Create_Initial.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Migrations\\20251126183911_Create_Initial.cs",
+              "RelativeDocumentMoniker": "ManageTask.Infrastructure\\Migrations\\20251126183911_Create_Initial.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Migrations\\20251126183911_Create_Initial.cs",
+              "RelativeToolTip": "ManageTask.Infrastructure\\Migrations\\20251126183911_Create_Initial.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:39:12.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "UserRepository.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Repositories\\UserRepository.cs",
+              "RelativeDocumentMoniker": "ManageTask.Infrastructure\\Repositories\\UserRepository.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Repositories\\UserRepository.cs",
+              "RelativeToolTip": "ManageTask.Infrastructure\\Repositories\\UserRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:20:49.773Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Manage_Task\\Controllers\\AuthController.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Manage_Task\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:31:50.45Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "IUserRepository.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Domain\\Interfaces\\IUserRepository.cs",
+              "RelativeDocumentMoniker": "ManageTask.Domain\\Interfaces\\IUserRepository.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Domain\\Interfaces\\IUserRepository.cs",
+              "RelativeToolTip": "ManageTask.Domain\\Interfaces\\IUserRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T19:18:33.273Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Domain\\Entities\\User.cs",
+              "RelativeDocumentMoniker": "ManageTask.Domain\\Entities\\User.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Domain\\Entities\\User.cs",
+              "RelativeToolTip": "ManageTask.Domain\\Entities\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:17:15.39Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "IGenericRepository.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Domain\\Interfaces\\IGenericRepository.cs",
+              "RelativeDocumentMoniker": "ManageTask.Domain\\Interfaces\\IGenericRepository.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Domain\\Interfaces\\IGenericRepository.cs",
+              "RelativeToolTip": "ManageTask.Domain\\Interfaces\\IGenericRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T19:14:36.361Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "UnitOfWork.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "RelativeDocumentMoniker": "ManageTask.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\ManageTask.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "RelativeToolTip": "ManageTask.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:20:50.012Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "JwtService.cs",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\Services\\JwtService.cs",
+              "RelativeDocumentMoniker": "Manage_Task\\Services\\JwtService.cs",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\Services\\JwtService.cs",
+              "RelativeToolTip": "Manage_Task\\Services\\JwtService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T18:24:43.298Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\appsettings.json",
+              "RelativeDocumentMoniker": "Manage_Task\\appsettings.json",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\appsettings.json",
+              "RelativeToolTip": "Manage_Task\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-26T17:48:27.676Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Manage_Task\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Manage_Task\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-26T17:48:25.354Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ManageTask.API",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\ManageTask.API.csproj",
+              "RelativeDocumentMoniker": "Manage_Task\\ManageTask.API.csproj",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\ManageTask.API.csproj",
+              "RelativeToolTip": "Manage_Task\\ManageTask.API.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-26T17:48:23.26Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "ManageTask.API.csproj",
+              "DocumentMoniker": "D:\\huy\\Manage_Task\\Manage_Task\\ManageTask.API.csproj",
+              "RelativeDocumentMoniker": "Manage_Task\\ManageTask.API.csproj",
+              "ToolTip": "D:\\huy\\Manage_Task\\Manage_Task\\ManageTask.API.csproj",
+              "RelativeToolTip": "Manage_Task\\ManageTask.API.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-26T17:47:27.618Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 299,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{a80febb4-e7e0-4147-b476-21aaf2453969}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
